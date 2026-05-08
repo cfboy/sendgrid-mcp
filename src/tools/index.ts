@@ -54,6 +54,10 @@ export const getToolDefinitions = (service: SendGridService) => [
           type: 'string',
           description: 'Sender email address (must be verified with SendGrid)'
         },
+        from_name: {
+          type: 'string',
+          description: 'Sender display name (e.g. "FindIt PR"). If not provided, uses the default from your SendGrid sender identity.'
+        },
         template_id: {
           type: 'string',
           description: 'SendGrid template ID (optional)'

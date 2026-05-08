@@ -15,13 +15,35 @@ export class SendGridService {
   async sendEmail(params: {
     to: string;
     from: string;
+    from_name?: string;
     subject: string;
     text: string;
     html?: string;
     template_id?: string;
     dynamic_template_data?: Record<string, any>;
   }) {
-    return await sgMail.send(params);
+    // Build from field with optional display name
+    const from = params.from_name
+      ? { email: params.from, name: params.from_name }
+      : params.from;
+
+    // When using a dynamic template, exclude content fields
+    // so SendGrid renders the template HTML instead of plain text
+    if (params.template_id) {
+      return await sgMail.send({
+        to: params.to,
+        from,
+        templateId: params.template_id,
+        dynamicTemplateData: params.dynamic_template_data,
+      });
+    }
+    return await sgMail.send({
+      to: params.to,
+      from,
+      subject: params.subject,
+      text: params.text,
+      html: params.html || params.text,
+    });
   }
 
   // Contact Management
